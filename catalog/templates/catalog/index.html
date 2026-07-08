@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products Catalog</title>
     <link rel="stylesheet" href="{% static 'catalog/style.css' %}">
+    <link rel="stylesheet" href="{% static 'deps/tom-select/tom-select.css' %}">
 </head>
 
 <body>
@@ -40,31 +41,17 @@
             </div>
 
             <div class="field field-tags">
-                <label for="tag-search">Tags <span class="hint">(press enter to add)</span></label>
-                <input
-                    id="tag-search"
-                    type="text"
-                    list="tag-suggestions"
-                    placeholder="Type to add a tag..."
-                    autocomplete="off"
-                >
-                <datalist id="tag-suggestions">
+                <label for="tags">Tags</label>
+                <select id="tags" name="tag" multiple autocomplete="off" placeholder="Type to search tags...">
                     {% for tag in tags %}
-                        <option value="{{ tag.name }}" data-tag-id="{{ tag.id }}"></option>
+                        <option
+                            value="{{ tag.id }}"
+                            {% if tag.id|stringformat:"s" in selected_tag_ids %}selected{% endif %}
+                        >
+                            {{ tag.name }}
+                        </option>
                     {% endfor %}
-                </datalist>
-
-                <div id="selected-tags" class="selected-tags">
-                    {% for tag in tags %}
-                        {% if tag.id|stringformat:"s" in selected_tag_ids %}
-                            <span class="tag-pill" data-tag-id="{{ tag.id }}">
-                                <span class="tag-pill-label">{{ tag.name }}</span>
-                                <button type="button" class="tag-remove" aria-label="Remove {{ tag.name }}">×</button>
-                                <input type="hidden" name="tag" value="{{ tag.id }}">
-                            </span>
-                        {% endif %}
-                    {% endfor %}
-                </div>
+                </select>
             </div>
 
             <div class="actions">
@@ -82,6 +69,7 @@
                         <img
                             class="thumb"
                             src="{{ product.thumbnail.url }}"
+                            loading="lazy"
                             alt="{{ product.name }}"
                         >
                     {% endif %}
@@ -157,60 +145,18 @@
 
     </main>
 
+    <script src="{% static 'deps/tom-select/tom-select.js' %}"></script>
     <script>
         (() => {
-            const input = document.getElementById("tag-search");
-            const datalist = document.getElementById("tag-suggestions");
-            const selectedTags = document.getElementById("selected-tags");
-
-            if (!input || !datalist || !selectedTags) return;
-
-            const optionByName = new Map(
-                [...datalist.querySelectorAll("option")].map((option) => [
-                    option.value.toLowerCase(),
-                    { id: option.dataset.tagId, name: option.value },
-                ])
-            );
-
-            const addTag = (id, name) => {
-                if (selectedTags.querySelector(`.tag-pill[data-tag-id="${id}"]`)) return;
-
-                const pill = document.createElement("span");
-                pill.className = "tag-pill";
-                pill.dataset.tagId = id;
-                pill.innerHTML = `
-                    <span class="tag-pill-label"></span>
-                    <button type="button" class="tag-remove" aria-label="Remove ${name}">×</button>
-                    <input type="hidden" name="tag" value="${id}">
-                `;
-                pill.querySelector(".tag-pill-label").textContent = name;
-                selectedTags.appendChild(pill);
-            };
-
-            const tryAdd = () => {
-                const value = input.value.trim();
-                if (!value) return;
-
-                const selected = optionByName.get(value.toLowerCase());
-                if (!selected) return;
-
-                addTag(selected.id, selected.name);
-                input.value = "";
-            };
-
-            selectedTags.addEventListener("click", (event) => {
-                const pill = event.target.closest(".tag-pill");
-                if (event.target.closest(".tag-remove") && pill) pill.remove();
+            const tagSelect = document.getElementById("tags");
+            if (!tagSelect || typeof TomSelect === "undefined") return;
+            new TomSelect(tagSelect, {
+                plugins: ["remove_button"],
+                create: false,
+                persist: false,
+                hideSelected: true,
+                maxOptions: 300,
             });
-
-            input.addEventListener("keydown", (event) => {
-                if (event.key === "Enter" || event.key === ",") {
-                    event.preventDefault();
-                    tryAdd();
-                }
-            });
-
-            input.addEventListener("change", tryAdd);
         })();
     </script>
 </body>
