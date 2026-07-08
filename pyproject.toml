@@ -1,7 +1,7 @@
 [project]
 name = "remarcable-takehome"
 version = "0.1.0"
-description = "Add your description here"
+description = "Take-home Assignment Submission"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

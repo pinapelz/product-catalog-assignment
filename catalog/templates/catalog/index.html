@@ -13,6 +13,7 @@
     <main class="container">
         <h1>Products Catalog</h1>
 
+        <!--- Input Form/Search UI Logic --->
         <form method="get" class="filters">
             <div class="field">
                 <label for="q">Search Keywords</label>
@@ -29,6 +30,7 @@
                 <label for="category">Category</label>
                 <select id="category" name="category">
                     <option value="">All categories</option>
+                     <!--- show the selected category for this query --->
                     {% for category in categories %}
                         <option
                             value="{{ category.id }}"
@@ -43,6 +45,7 @@
             <div class="field field-tags">
                 <label for="tags">Tags</label>
                 <select id="tags" name="tag" multiple autocomplete="off" placeholder="Type to search tags...">
+                    <!--- show tags that have been already selected for the current query --->
                     {% for tag in tags %}
                         <option
                             value="{{ tag.id }}"
@@ -60,7 +63,7 @@
             </div>
         </form>
 
-
+        <!--- Product List Logic --->
         <section class="product-list">
             {% for product in products %}
                 <article class="product-card">
@@ -112,7 +115,7 @@
             {% endfor %}
         </section>
 
-
+        <!--- Pagination Logic --->
         {% if page_obj %}
         <nav class="pagination">
 
