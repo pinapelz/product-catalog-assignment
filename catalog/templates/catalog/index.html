@@ -72,6 +72,12 @@
                             loading="lazy"
                             alt="{{ product.name }}"
                         >
+                    {% else %}
+                        <img
+                            class="thumb"
+                            src="https://placehold.co/300x300?text=No+Image"
+                            alt="No image available"
+                        >
                     {% endif %}
 
                     <div class="product-details">
