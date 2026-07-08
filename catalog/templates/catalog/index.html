@@ -128,40 +128,19 @@
             </span>
 
             <ul class="pages">
-
                 {% if page_obj.has_previous %}
                     <li>
-                        <a href="?page=1&q={{ selected_query }}&category={{ selected_category }}{% for tid in selected_tag_ids %}&tag={{ tid }}{% endfor %}">
-                            <!-- left double angle bracket -->
-                            &laquo;
-                        </a>
-                    </li>
-                    <li>
                         <a href="?page={{ page_obj.previous_page_number }}&q={{ selected_query }}&category={{ selected_category }}{% for tid in selected_tag_ids %}&tag={{ tid }}{% endfor %}">
-                            Prev
+                            Back
                         </a>
                     </li>
                 {% else %}
-                    <!-- left double angle bracket -->
-                    <li><span class="disabled">&laquo;</span></li>
-                    <li><span class="disabled">Prev</span></li>
+                    <li><span class="disabled">Back</span></li>
                 {% endif %}
 
-
-                {% for num in page_obj.paginator.page_range %}
-                    {% if page_obj.number == num %}
-                        <li>
-                            <span class="current">{{ num }}</span>
-                        </li>
-                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
-                        <li>
-                            <a href="?page={{ num }}&q={{ selected_query }}&category={{ selected_category }}{% for tid in selected_tag_ids %}&tag={{ tid }}{% endfor %}">
-                                {{ num }}
-                            </a>
-                        </li>
-                    {% endif %}
-                {% endfor %}
-
+                <li>
+                    <span class="current">{{ page_obj.number }}</span>
+                </li>
 
                 {% if page_obj.has_next %}
                     <li>
@@ -169,20 +148,9 @@
                             Next
                         </a>
                     </li>
-                    <li>
-                        <a href="?page={{ page_obj.paginator.num_pages }}&q={{ selected_query }}&category={{ selected_category }}{% for tid in selected_tag_ids %}&tag={{ tid }}{% endfor %}">
-                            <!-- right double angle bracket -->
-                            &raquo;
-                        </a>
-                    </li>
                 {% else %}
                     <li><span class="disabled">Next</span></li>
-                    <li><span class="disabled">
-                        <!-- right double angle bracket -->
-                        &raquo;
-                    </span></li>
                 {% endif %}
-
             </ul>
         </nav>
         {% endif %}
