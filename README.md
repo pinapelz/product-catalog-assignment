@@ -27,6 +27,10 @@ python manage.py loaddata catalog/fixtures/catalog.json
 python manage.py runserver
 ```
 
+(Optional) Run Unit Tests to ensure setup went well!
+```bash
+python manage.py test
+```
 
 Alternatively if you have `uv` installed
 ```bash
@@ -36,7 +40,7 @@ uv run manage.py loaddata catalog/fixtures/catalog.json
 ```
 
 # General Project Structure
-- `catalog`: contains the main app logic and frontend templates/CSS
+- `catalog`: contains the main app logic and frontend templates/CSS + Unittests
 - `config`: Django related settings and configs + routing
 - `media`: Image thumbnails (its assumed you proxy this via Nginx on a production setup)
 - `manage.py`: Django management script
@@ -46,9 +50,12 @@ uv run manage.py loaddata catalog/fixtures/catalog.json
 - An item may have multiple tags
 - The search by keyword functionality should search both the name of the item and it's description
 - Filtering by multiple tags means querying for items that have all the selected tags
+- Passing an invalid or non-existant tag/category should return no items on the search result
+- Passing an empty string into search field means searching for ALL items (*)
 
 # Use of AI
 - AI was used to create the initial CSS styling as well as the initial skeleton of the HTMl page
+- AI was used to scaffold the example dataset used in `tests.py` for Unittests
 
 # Other Libraries
 - [Tom Select](https://tom-select.js.org/) is used for auto-completing the tags on the frontend

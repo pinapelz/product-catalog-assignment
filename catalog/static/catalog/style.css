@@ -248,7 +248,7 @@ button:hover {
     border-radius: var(--radius);
 }
 
-/* Pagination */
+
 .pagination {
     display: flex;
     align-items: center;
