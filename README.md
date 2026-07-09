@@ -4,7 +4,7 @@ This Django app takes the perspective of being sort of like an catalog of items
 > I added image thumbnails on the frontend for each item purely for illustrative purposes
 
 # Setup
-1. Create a virtual environment and install dependencies
+1. Create a virtual environment and install dependencies (Setup via `pip`, install Python if not done already)
 
 ```bash
 python -m venv .venv
@@ -26,19 +26,22 @@ python manage.py loaddata catalog/fixtures/catalog.json
 ```bash
 python manage.py runserver
 ```
-
 **The app will be available on port 8000 by default**
 
-(Optional) Run Unit Tests to ensure setup went well!
+
+> `uv` pyproject.toml is also provided if you prefer that over pip
+> ```bash
+> uv sync
+> uv run manage.py migrate
+> uv run manage.py loaddata catalog/fixtures/catalog.json
+> uv run manage.py runserver
+> ```
+
+# Unit Test
+You can run the Unit Tests via the Django management script
+
 ```bash
 python manage.py test
-```
-
-Alternatively if you have `uv` installed
-```bash
-uv sync
-uv run manage.py migrate
-uv run manage.py loaddata catalog/fixtures/catalog.json
 ```
 
 # General Project Structure
