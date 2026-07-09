@@ -127,7 +127,7 @@
             <ul class="pages">
                 {% if page_obj.has_previous %}
                     <li>
-                        <a href="?page={{ page_obj.previous_page_number }}&q={{ selected_query }}&category={{ selected_category }}{% for tid in selected_tag_ids %}&tag={{ tid }}{% endfor %}">
+                        <a href="?page={{ page_obj.previous_page_number }}{% if filters_query_string %}&{{ filters_query_string }}{% endif %}">
                             Back
                         </a>
                     </li>
@@ -141,7 +141,7 @@
 
                 {% if page_obj.has_next %}
                     <li>
-                        <a href="?page={{ page_obj.next_page_number }}&q={{ selected_query }}&category={{ selected_category }}{% for tid in selected_tag_ids %}&tag={{ tid }}{% endfor %}">
+                        <a href="?page={{ page_obj.next_page_number }}{% if filters_query_string %}&{{ filters_query_string }}{% endif %}">
                             Next
                         </a>
                     </li>
