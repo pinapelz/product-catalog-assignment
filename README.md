@@ -74,4 +74,4 @@ python manage.py test
 | `q` | String | Case-insensitive keyword search across product names and descriptions. | `?q=gaming` |
 | `category` | Integer | ID of the category to filter by. | `?category=1` |
 | `tag` | Integer (Multiple) | IDs of the tags to filter by. Multiple tags are combined using `AND` logic. | `?tag=4&tag=5` |
-| `page` | Integer | Page number for pagination. | `?page=2
+| `page` | Integer | Page number for pagination. | `?page=2`
