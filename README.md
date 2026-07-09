@@ -27,6 +27,8 @@ python manage.py loaddata catalog/fixtures/catalog.json
 python manage.py runserver
 ```
 
+**The app will be available on port 8000 by default**
+
 (Optional) Run Unit Tests to ensure setup went well!
 ```bash
 python manage.py test
