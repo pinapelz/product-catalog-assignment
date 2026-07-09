@@ -28,17 +28,14 @@ def index(request):
         products = products.filter(Q(description__icontains=search_query) | Q(name__icontains=search_query))
 
     # filter by category and tags if they are provided and valid
-    if category_id:
-        if category_id.isdigit():
-            products = products.filter(category_id=category_id)
-        else:
-            products = products.none()
-
-    for tag_id in tag_ids:
-        if tag_id and tag_id.isdigit():
-            products = products.filter(tags__id=tag_id)
-        else:
-            products = products.none()
+    try:
+        if category_id:
+            products = products.filter(category_id=int(category_id))
+        for tag_id in tag_ids:
+            if tag_id:
+                products = products.filter(tags__id=int(tag_id))
+    except ValueError:
+        products = products.none()
 
     # distinct() to avoid duplicates, and order_by to show a consistent order
     products = products.distinct().order_by("id")
