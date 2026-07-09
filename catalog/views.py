@@ -28,8 +28,11 @@ def index(request):
         products = products.filter(Q(description__icontains=search_query) | Q(name__icontains=search_query))
 
     # filter by category and tags if they are provided and valid
-    if category_id and category_id.isdigit():
-        products = products.filter(category_id=category_id)
+    if category_id:
+        if category_id.isdigit():
+            products = products.filter(category_id=category_id)
+        else:
+            products = products.none()
 
     for tag_id in tag_ids:
         if tag_id and tag_id.isdigit():
