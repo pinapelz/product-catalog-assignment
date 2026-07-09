@@ -1,3 +1,6 @@
+"""
+Catalog filters for the product search functionality.
+"""
 from django.db.models import Q
 
 from .models import Product

@@ -1,3 +1,6 @@
+"""
+Catalog models for the product search functionality.
+"""
 from django.db import models
 
 class Category(models.Model):

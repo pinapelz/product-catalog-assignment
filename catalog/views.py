@@ -1,3 +1,7 @@
+"""
+Catalog views for the product search functionality.
+"""
+
 from django.core.paginator import Paginator
 from django.shortcuts import render
 from django.conf import settings

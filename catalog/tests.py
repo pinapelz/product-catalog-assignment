@@ -1,3 +1,7 @@
+"""
+Tests for the catalog views
+"""
+
 from django.test import TestCase
 
 from catalog.models import Category, Product, Tag
