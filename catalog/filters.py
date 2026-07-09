@@ -36,5 +36,5 @@ def filter_products(query_params):
     except ValueError:
         products = products.none()
 
-    # distinct() to avoid duplicates, and order_by to show a consistent order
+    # distinct() to avoid duplicates, order_by to show a consistent order across queries
     return products.distinct().order_by("id")

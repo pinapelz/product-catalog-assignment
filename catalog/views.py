@@ -17,9 +17,12 @@ def index(request):
     """
     products = filter_products(request.GET)
 
+    # Pagination logic
     paginator = Paginator(products, settings.PAGE_SIZE)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
+
+    # Re-construct the context for filling in pagination link templates
     search_query = request.GET.get("q", "").strip()
     category_id = request.GET.get("category", "").strip()
     selected_tag_ids = request.GET.getlist("tag")
